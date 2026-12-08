@@ -10,6 +10,8 @@ export const business = {
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/yakupcakan/',
 };
 export const whatsapp = `https://wa.me/${business.phone.replace(/\D/g, '')}`;
+export const whatsappLink = (text: string) => `${whatsapp}?text=${encodeURIComponent(text)}`;
+export const whatsappRandevu = whatsappLink('Merhaba Yakup Bey, protez saç için randevu almak istiyorum. Uygun gün ve saatleri öğrenebilir miyim?');
 export const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${business.fullName} ${business.address}`);
 export const formatPhone = (phone: string) => {
   const digits = phone.replace(/\D/g, '').replace(/^90/, '0');
