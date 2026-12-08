@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { regions, getRegion } from '@/data/regions';
-import { business, formatPhone, maps, whatsapp } from '@/data/brand';
+import { business, formatPhone, maps, whatsapp, whatsappLink } from '@/data/brand';
 import { SITE_URL, pageMetadata, getBreadcrumbSchema } from '@/lib/seo';
 
 export const dynamicParams = false;
@@ -44,7 +44,7 @@ export default async function RegionPage({ params }: { params: Promise<{ bolge: 
       <div className="eyebrow"><span className="tiny-line" />{region.name.toLocaleUpperCase('tr')} / İSTANBUL</div>
       <h1>{region.name} protez saç,<br /><em>size özel.</em></h1>
       <p>{region.intro}</p>
-      <div className="hero-actions"><a className="button primary" href="/iletisim#randevu">Randevu al <ArrowUpRight size={20} /></a><a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp’tan sorun <MessageCircle size={17} /></a></div>
+      <div className="hero-actions"><a className="button primary" href={whatsappLink(`Merhaba Yakup Bey, ${region.from} geliyorum, protez saç için randevu almak istiyorum.`)} target="_blank" rel="noreferrer">WhatsApp’tan randevu al <ArrowUpRight size={20} /></a><a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp’tan sorun <MessageCircle size={17} /></a></div>
     </section>
 
     <section className="about section">
@@ -61,7 +61,7 @@ export default async function RegionPage({ params }: { params: Promise<{ bolge: 
 
     <section className="services section">
       <div className="section-heading"><div><div className="eyebrow">HİZMETLERİMİZ</div><h2>{region.name} için <em>protez saç hizmetleri.</em></h2></div><p>İlk görüşmeden düzenli bakıma,<br />her adımda yanınızdayız.</p></div>
-      <div className="service-list">{services.map(([title, text], i) => <a className="service-row" href="/iletisim#randevu" key={title}><span className="service-number">0{i + 1}</span><h3>{title}</h3><p>{text}</p><span className="service-tag">{region.name.toLocaleUpperCase('tr')}</span><span className="service-arrow"><ArrowUpRight size={25} strokeWidth={1.3} /></span></a>)}</div>
+      <div className="service-list">{services.map(([title, text], i) => <a className="service-row" href={whatsappLink(`Merhaba Yakup Bey, ${region.from} geliyorum, protez saç için randevu almak istiyorum.`)} target="_blank" rel="noreferrer" key={title}><span className="service-number">0{i + 1}</span><h3>{title}</h3><p>{text}</p><span className="service-tag">{region.name.toLocaleUpperCase('tr')}</span><span className="service-arrow"><ArrowUpRight size={25} strokeWidth={1.3} /></span></a>)}</div>
     </section>
 
     <section className="faq-section section">
