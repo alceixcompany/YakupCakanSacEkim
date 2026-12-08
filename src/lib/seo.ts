@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { business } from '@/data/brand';
-const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://yakupcakan.com';
 export const SITE_URL = new URL(configuredOrigin || 'http://localhost:3000').origin;
 export const IS_INDEXABLE = process.env.NODE_ENV === 'production' && Boolean(configuredOrigin) && new URL(SITE_URL).protocol === 'https:' && !['localhost', '127.0.0.1'].includes(new URL(SITE_URL).hostname) && process.env.VERCEL_ENV !== 'preview';
 export const SEO_CONFIG = {
