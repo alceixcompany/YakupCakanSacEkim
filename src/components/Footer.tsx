@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { FiInstagram as Instagram } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 import SiteBrand from './hair/SiteBrand';
 import { business, formatPhone, maps, navigation, whatsapp } from '@/data/brand';
 export default function Footer() {
@@ -14,6 +15,6 @@ export default function Footer() {
 
     <div className="footer-navigation"><div className="section">{navigation.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}<Link href="/protez-sac">Hizmet Bölgeleri</Link><Link href="/protez-sac-merak-edilenler">Merak Edilenler</Link></div></div>
     <footer><span>© {new Date().getFullYear()} Yakup Çakan Protez Saç Merkezi</span><span>KENDİNE YENİDEN MERHABA.</span><Link href="/gizlilik-politikasi" className="privacy-link">Gizlilik</Link><a href="#icerik">Başa dön <ArrowUpRight size={14} /></a></footer>
-    <a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp üzerinden iletişime geç"><MessageCircle size={23} /><span>Bir sorunuz mu var?</span></a>
+    <a className="floating-whatsapp" href="https://wa.me/905078736383?text=Merhabalar%2C%20protez%20sa%C3%A7%20uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noreferrer" aria-label="WhatsApp üzerinden iletişime geç" style={{ background: '#25D366', color: '#ffffff', borderColor: '#25D366' }}><FaWhatsapp size={28} aria-hidden="true" /><span>Bir sorunuz mu var?</span></a>
 </div>;
 }
