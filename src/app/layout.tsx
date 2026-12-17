@@ -9,7 +9,7 @@ import { getImageManifest } from '@/lib/hair/imageManifest';
 import { SITE_URL, SEO_CONFIG, getBrandSchema, pageMetadata } from '@/lib/seo';
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: [{ media: '(prefers-color-scheme: dark)', color: '#0c0d0c' }, { media: '(prefers-color-scheme: light)', color: '#ffffff' }] };
 export const metadata: Metadata = {
-  ...pageMetadata({ title: 'Kadıköy Protez Saç Merkezi | Yakup Çakan', description: SEO_CONFIG.shortDescription, path: '/' }),
+  ...pageMetadata({ title: 'Protez Saç Kadıköy | Ameliyatsız Saç Protezi | Yakup Çakan', description: SEO_CONFIG.shortDescription, path: '/' }), // SEO: ana sayfa başlığı /protez-sac/kadikoy ile aynıydı (ALCEIX)
   metadataBase: new URL(SITE_URL), applicationName: SEO_CONFIG.name, authors: [{ name: SEO_CONFIG.name }], creator: SEO_CONFIG.name, publisher: SEO_CONFIG.name,
   category: 'Protez saç uygulaması ve bakımı', keywords: SEO_CONFIG.keywords, manifest: '/manifest.webmanifest', icons: { icon: '/brand/monogram.png', apple: '/brand/monogram.png' },
 };
