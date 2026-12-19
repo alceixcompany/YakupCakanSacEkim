@@ -10,18 +10,13 @@ import CareGuide from './CareGuide';
 import { photos as brandPhotos, type BrandPhoto } from '@/lib/hair/media';
 import { business, formatPhone, maps, whatsapp, whatsappRandevu } from '@/data/brand';
 import { Search, ArrowUpRight, ArrowRight, ArrowDown, Phone, X, Plus, Minus, MapPin, ChevronLeft, ChevronRight, Check, Scissors, MessageCircle } from 'lucide-react';
+import { homeFaqs } from '@/data/home-faqs';
 
 function Instagram({ size = 20 }: { size?: number }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" /></svg>; }
 
 const instagram = business.instagram;
 const address = business.address;
-const questions = [
-  ['Protez saç nedir?', 'Protez saç, saçın seyrekleştiği veya olmadığı bölgeye uygun olarak hazırlanan bir saç sistemidir. Saç rengi, yoğunluğu ve kesimi kişisel görünümünüz dikkate alınarak planlanır.'],
-  ['Bana uygun sistemi nasıl seçiyorsunuz?', 'İlk görüşmede beklentinizi, mevcut saç yapınızı ve günlük alışkanlıklarınızı konuşuyoruz. Size uygun seçenekleri birlikte değerlendirip uygulama ve bakım planını netleştiriyoruz.'],
-  ['Bakım süreci nasıl ilerliyor?', 'Bakım sıklığı kullanılan sisteme, cilt yapınıza ve günlük alışkanlıklarınıza göre değişir. Uygulama sonrasında evde bakım ve merkezde yapılacak bakımlar hakkında bilgi alabilirsiniz.'],
-  ['Fiyat bilgisi alabilir miyim?', 'Fiyat, tercih edilen saç sistemi ve uygulama ihtiyaçlarına göre belirlenir. Güncel seçenekleri ve size özel fiyat bilgisini öğrenmek için telefon veya WhatsApp üzerinden bize ulaşabilirsiniz.'],
-  ['İlk görüşme için nasıl randevu alabilirim?', 'Randevu formunu doldurarak WhatsApp mesajınızı hazırlayabilir veya bizi doğrudan arayabilirsiniz. Randevu günü ve saati ekibimizin teyidiyle kesinleşir.'],
-];
+const questions = homeFaqs;
 export type PageView = 'home' | 'about' | 'gallery' | 'blog' | 'article' | 'contact' | 'care';
 export default function Page({ view = 'home', articleSlug, articles = [], gallery = [] }: { view?: PageView; articleSlug?: string; articles?: Article[]; gallery?: BrandPhoto[] }) {
   const media = useMediaSource();
