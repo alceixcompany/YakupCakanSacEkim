@@ -4,8 +4,9 @@ import { regions } from '@/data/regions';
 import { pageMetadata, getBreadcrumbSchema, SITE_URL } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'İstanbul Anadolu Yakası Protez Saç Hizmet Bölgeleri',
-  description: 'Kadıköy merkezimizden Ataşehir, Üsküdar, Maltepe, Ümraniye, Kartal ve Pendik’e protez saç uygulaması, kesim ve bakım. Size en yakın bölgeyi seçin.',
+  // SEO (ALCEIX): 'protez saç' kümesinin merkez sayfası — başlık/meta 'protez saç' + 'Kadıköy' (görünen metin aynı)
+  title: 'Protez Saç Kadıköy ve Anadolu Yakası',
+  description: 'Protez saç uygulaması, kesim ve bakım: Kadıköy Hasanpaşa merkezimizden Ataşehir, Üsküdar, Maltepe, Ümraniye, Kartal ve Pendik’e. Bölgenizi seçin.',
   path: '/protez-sac',
 });
 
