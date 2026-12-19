@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { regions } from '@/data/regions';
-import { pageMetadata, getBreadcrumbSchema } from '@/lib/seo';
+import { pageMetadata, getBreadcrumbSchema, SITE_URL } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'İstanbul Anadolu Yakası Protez Saç Hizmet Bölgeleri',
@@ -11,7 +11,15 @@ export const metadata = pageMetadata({
 
 export default function RegionsHub() {
   const breadcrumb = getBreadcrumbSchema([{ name: 'Protez Saç Hizmet Bölgeleri', path: '/protez-sac' }]);
+  // SEO (ALCEIX): ana hizmet sayfası için Service şeması (bölgeler src/data/regions.ts'ten)
+  const serviceSchema = {
+    '@context': 'https://schema.org', '@type': 'Service', name: 'Protez saç uygulaması', serviceType: 'Protez saç uygulaması, kesim ve bakım', url: `${SITE_URL}/protez-sac`,
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: regions.map(r => ({ '@type': 'Place', name: `${r.name}, İstanbul` })),
+    description: 'Kadıköy merkezimizden Ataşehir, Üsküdar, Maltepe, Ümraniye, Kartal ve Pendik’e protez saç uygulaması, kesim ve bakım.',
+  };
   return <main id="icerik">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, '\\u003c') }} />
     <section className="page-intro section">
       <div className="breadcrumb"><Link href="/">Ana sayfa</Link><span>/</span><span>Hizmet bölgeleri</span></div>
