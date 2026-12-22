@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { regions } from '@/data/regions';
+import { servicePages } from '@/data/services';
 import { pageMetadata, getBreadcrumbSchema, SITE_URL } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -17,7 +18,7 @@ export default function RegionsHub() {
     '@context': 'https://schema.org', '@type': 'Service', name: 'Protez saç uygulaması', serviceType: 'Protez saç uygulaması, kesim ve bakım', url: `${SITE_URL}/protez-sac`,
     provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: regions.map(r => ({ '@type': 'Place', name: `${r.name}, İstanbul` })),
-    description: 'Kadıköy merkezimizden Ataşehir, Üsküdar, Maltepe, Ümraniye, Kartal ve Pendik’e protez saç uygulaması, kesim ve bakım.',
+    description: 'Kadıköy merkezimizden İstanbul geneline protez saç uygulaması, kesim ve bakım.',
   };
   return <main id="icerik">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
@@ -27,6 +28,10 @@ export default function RegionsHub() {
       <div className="eyebrow"><span className="tiny-line" />İSTANBUL ANADOLU YAKASI</div>
       <h1>Protez saç,<br /><em>size en yakın yerde.</em></h1>
       <p>Merkezimiz Kadıköy Hasanpaşa’da. Anadolu Yakası’nın dört bir yanından gelen danışanlarımıza protez saç uygulaması, kesim ve düzenli bakım hizmeti veriyoruz.</p>
+    </section>
+    <section className="services section">
+      <div className="section-heading"><div><div className="eyebrow">HİZMETLERİMİZ</div><h2>Size uygun <em>uygulama.</em></h2></div><p>İhtiyacınıza göre<br />ayrıntılı bilgi alın.</p></div>
+      <div className="service-list">{servicePages.map((s, i) => <Link className="service-row" href={`/${s.slug}`} key={s.slug}><span className="service-number">{String(i + 1).padStart(2, '0')}</span><h3>{s.name}</h3><p>{s.description}</p><span className="service-tag">{s.eyebrow}</span><span className="service-arrow"><ArrowUpRight size={25} strokeWidth={1.3} /></span></Link>)}</div>
     </section>
     <section className="services section">
       <div className="section-heading"><div><div className="eyebrow">HİZMET BÖLGELERİMİZ</div><h2>Bölgenizi <em>seçin.</em></h2></div><p>Her bölge için ulaşım bilgisi<br />ve sık sorulan sorular.</p></div>

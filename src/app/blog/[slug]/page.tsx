@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Page from '@/components/hair/Page';
+import { ProtezSacLinks } from '@/components/hair/ServiceLanding';
 import { getHairArticles } from '@/lib/hair/content';
 import { getPublishedPost } from '@/lib/publicContent';
 import { SITE_URL, pageMetadata, getBreadcrumbSchema } from '@/lib/seo';
@@ -16,5 +17,5 @@ export default async function ArticlePage({ params }: Props) {
   const [post, articles] = await Promise.all([getPublishedPost(slug), getHairArticles()]);
   if (!post) notFound();
   const schema = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt, image: new URL(post.image, SITE_URL).href, datePublished: post.publishedDate, dateModified: post.modifiedDate || post.publishedDate, author: { '@type': 'Organization', name: business.name, url: SITE_URL }, publisher: { '@id': `${SITE_URL}/#organization` }, inLanguage: 'tr-TR', mainEntityOfPage: `${SITE_URL}/blog/${post.slug}` }, getBreadcrumbSchema([{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }])];
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} /><Page view="article" articleSlug={slug} articles={articles} /></>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} /><Page view="article" articleSlug={slug} articles={articles} /><ProtezSacLinks /></>;
 }

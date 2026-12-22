@@ -70,7 +70,7 @@ export default async function RegionPage({ params }: { params: Promise<{ bolge: 
     </section>
 
     <section className="home-care-banner section">
-      <div><div className="eyebrow">YAKIN BÖLGELER</div><h2>Diğer <em>hizmet bölgelerimiz.</em></h2><p>{near.map((r, i) => <span key={r!.slug}>{i > 0 && ' · '}<Link href={`/protez-sac/${r!.slug}`}>{r!.name} protez saç</Link></span>)} · <Link href="/protez-sac-bakimi">Protez saç bakım rehberi</Link></p></div>
+      <div><div className="eyebrow">YAKIN BÖLGELER</div><h2>Diğer <em>hizmet bölgelerimiz.</em></h2><p>{near.map((r, i) => <span key={r!.slug}>{i > 0 && ' · '}<Link href={`/protez-sac/${r!.slug}`}>{r!.name} protez saç</Link></span>)} · <Link href="/erkek-protez-sac">Erkek protez saç</Link> · <Link href="/kadin-protez-sac">Kadın protez saç</Link> · <Link href="/protez-sac-bakimi">Protez saç bakım rehberi</Link></p></div>
       <a className="button primary" href={'tel:' + business.phone}><Phone size={18} /> {formatPhone(business.phone)}</a>
     </section>
   </main>;

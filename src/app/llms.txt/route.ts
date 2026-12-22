@@ -3,6 +3,7 @@
 import { SITE_URL, SEO_CONFIG } from '@/lib/seo';
 import { business, formatPhone } from '@/data/brand';
 import { regions } from '@/data/regions';
+import { servicePages } from '@/data/services';
 import { topFaqs } from '@/data/faqs';
 import { getPublishedPosts } from '@/lib/publicContent';
 
@@ -33,6 +34,9 @@ export async function GET() {
     `- [Galeri](${url('/galeri')})`,
     `- [Blog](${url('/blog')})`,
     `- [İletişim](${url('/iletisim')})`,
+    '',
+    '## Hizmetler',
+    ...servicePages.map(s => `- [${s.title}](${url(`/${s.slug}`)}): ${s.description}`),
     '',
     '## Hizmet bölgeleri',
     ...regions.map(r => `- [${r.title}](${url(`/protez-sac/${r.slug}`)}): ${r.description}`),
