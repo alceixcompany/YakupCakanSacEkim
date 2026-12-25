@@ -1,5 +1,6 @@
 export type Article = {
   slug: string; title: string; category: string; excerpt: string; image: number; cover?: import('./media').BrandPhoto; featured?: boolean;
+  minutes?: number; // liste kartlarında metin taşınmadığı için okuma süresi hazır gelir
   sections: { title: string; paragraphs: string[] }[];
 };
 export const articles: Article[] = [
@@ -31,4 +32,4 @@ export const articles: Article[] = [
     ],
   },
 ];
-export const readingTime = (article: Article) => Math.max(1, Math.ceil(article.sections.flatMap(s => [s.title, ...s.paragraphs]).join(' ').split(/\s+/).length / 180));
+export const readingTime = (article: Article) => article.minutes ?? Math.max(1, Math.ceil(article.sections.flatMap(s => [s.title, ...s.paragraphs]).join(' ').split(/\s+/).length / 180));

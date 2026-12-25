@@ -4,7 +4,7 @@ import starter from '@/data/hair-content.json';
 import { CONTENT_BRAND, business } from '@/data/brand';
 import { products, type Product } from '@/data/products';
 import type { BlogPost } from '@/data/blogPosts';
-import { CONTENT_SOURCE } from './contentSource';
+import { CONTENT_SOURCE, FIREBASE_CONFIGURED } from './contentSource';
 export type GalleryContent = { id: string; src: string; title: string; tag: string; description: string; order: number; featured: boolean; illustrative: boolean };
 type Value = { stringValue?: string; booleanValue?: boolean; integerValue?: string; doubleValue?: number; timestampValue?: string; arrayValue?: { values?: Value[] }; mapValue?: { fields?: Record<string, Value> } };
 function unpack(value: Value): unknown {
@@ -56,6 +56,12 @@ export const getPublishedPosts = cache(async (): Promise<BlogPost[]> => (await r
   modifiedDate: typeof item.updatedAt === 'string' ? item.updatedAt : undefined, slug: String(item.slug), title: String(item.title), category: String(item.category || 'Protez Saç Rehberi'), readTime: String(item.readTime || '3 dk okuma'), excerpt: String(item.excerpt || item.description || ''), image: safeImage(String(item.imageUrl || item.image || '')), publishedDate: String(item.publishedDate || item.createdAt || '').slice(0, 10), publishedAt: String(item.publishedDate || item.createdAt || '').slice(0, 10), paragraphs: String(item.content || '').split(/\n\s*\n/).filter(Boolean), tips: [], featured: item.featured === true, illustrative: item.illustrative === true, author: business.name,
 })).sort((a, b) => b.publishedDate.localeCompare(a.publishedDate)));
 export const getPublishedPost = cache(async (slug: string) => (await getPublishedPosts()).find(post => post.slug === slug));
+// SEO (ALCEIX): veritabanı anlık okunamazsa yazıya 404/noindex yerine geçici hata (5xx) dönülür;
+// 404 görürse Google sayfayı dizinden düşürür, 5xx'te sonra tekrar dener.
+export async function assertPostsReadable() {
+  if (CONTENT_SOURCE === 'static' || !FIREBASE_CONFIGURED) return;
+  if (await readCloudPublishedCollection('haberler') === null) throw new Error('Blog içeriği geçici olarak okunamadı.');
+}
 export async function getPublishedGallery(): Promise<GalleryContent[]> {
   const [items, categories] = await Promise.all([readPublishedCollection('gallery_items'), readPublishedCollection('gallery_categories')]);
   const activeCategories = new Map(categories.map(category => [category.id, String(category.name)]));
